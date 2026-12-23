@@ -1,3 +1,26 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@layer components {
+    .market-hero__photo {
+        background-image: url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=85");
+        background-position: center 55%;
+        background-size: cover;
+        transform: scale(1.02);
+    }
+
+    .service-tile {
+        @apply block rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl hover:shadow-slate-900/5;
+    }
+
+    .service-tile__icon {
+        @apply flex h-12 w-12 items-center justify-center rounded-xl;
+    }
+}
