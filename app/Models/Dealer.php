@@ -11,7 +11,7 @@ class Dealer extends Model
 
     protected $fillable = [
         'user_id', 'business_name', 'license_number', 'location',
-        'description', 'logo_path', 'is_verified', 'verified_at',
+        'description', 'logo_path', 'cover_photo_path', 'is_verified', 'verified_at',
     ];
 
     protected function casts(): array

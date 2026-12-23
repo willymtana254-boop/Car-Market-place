@@ -37,9 +37,16 @@ class MechanicController extends Controller
             'location' => ['nullable', 'string', 'max:255'],
             'years_experience' => ['nullable', 'integer', 'min:0'],
             'bio' => ['nullable', 'string'],
+            'photo' => ['nullable', 'image', 'max:4096'],
         ]);
 
-        $mechanic = Auth::user()->mechanic()->create($data);
+        $photoPath = $request->hasFile('photo')
+            ? $request->file('photo')->store('mechanics', 'public')
+            : null;
+
+        $mechanic = Auth::user()->mechanic()->create(collect($data)->except('photo')->all() + [
+            'photo_path' => $photoPath,
+        ]);
         Auth::user()->update(['role' => 'mechanic']);
 
         return redirect()->route('mechanics.show', $mechanic)

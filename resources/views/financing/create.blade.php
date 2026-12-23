@@ -8,6 +8,13 @@
 
     <form method="POST" action="{{ route('financing.store', $listing) }}" class="grid gap-4 bg-white border rounded p-6 max-w-xl">
         @csrf
+        <label class="text-sm">Financing type
+            <select name="financing_type" class="border rounded px-3 py-2 w-full" required>
+                <option value="purchase">Purchase Financing (buy this car)</option>
+                <option value="logbook">Logbook Financing (borrow against a car you own)</option>
+                <option value="import">Import Financing</option>
+            </select>
+        </label>
         <label class="text-sm">Requested loan amount
             <input name="requested_amount" type="number" step="0.01" value="{{ $listing->price }}" class="border rounded px-3 py-2 w-full" required>
         </label>

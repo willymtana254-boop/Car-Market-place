@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class FinancingApplication extends Model
 {
     protected $fillable = [
-        'user_id', 'car_listing_id', 'requested_amount', 'down_payment',
+        'user_id', 'car_listing_id', 'financing_type', 'requested_amount', 'down_payment',
         'loan_term_months', 'monthly_income', 'employment_status', 'status', 'notes',
     ];
 
@@ -25,7 +25,11 @@ class FinancingApplication extends Model
     {
         $principal = (float) $this->requested_amount - (float) $this->down_payment;
         $months = max(1, (int) $this->loan_term_months);
-        $annualRate = 0.12; // placeholder flat rate until a real lender API is wired in
+        $annualRate = match ($this->financing_type) {
+            'logbook' => 0.16, // logbook loans carry a higher rate
+            'import' => 0.13,
+            default => 0.12,
+        };
         $monthlyRate = $annualRate / 12;
 
         if ($monthlyRate === 0.0) {

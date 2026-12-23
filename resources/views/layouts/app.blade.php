@@ -8,13 +8,16 @@
 </head>
 <body class="bg-gray-50 text-gray-900">
     <nav class="bg-white border-b shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between flex-wrap gap-2">
             <a href="{{ route('home') }}" class="font-bold text-xl text-blue-700">Car Marketplace</a>
-            <div class="flex gap-4 text-sm items-center">
-                <a href="{{ route('listings.index') }}" class="hover:text-blue-700">Browse Listings</a>
+            <div class="flex gap-4 text-sm items-center flex-wrap">
+                <a href="{{ route('listings.index') }}" class="hover:text-blue-700">Browse</a>
+                <a href="{{ route('listings.index', ['verified_only' => 1]) }}" class="hover:text-blue-700">Verified Cars</a>
                 <a href="{{ route('dealers.index') }}" class="hover:text-blue-700">Dealers</a>
                 <a href="{{ route('mechanics.index') }}" class="hover:text-blue-700">Mechanics</a>
+                <a href="{{ route('valuation.create') }}" class="hover:text-blue-700">Value My Car</a>
                 @auth
+                    <a href="{{ route('imports.create') }}" class="hover:text-blue-700">Import A Car</a>
                     <a href="{{ route('dashboard') }}" class="hover:text-blue-700">Dashboard</a>
                     <a href="{{ route('listings.create') }}" class="hover:text-blue-700">Sell a Car</a>
                     <form method="POST" action="{{ route('logout') }}">

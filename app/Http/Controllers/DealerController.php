@@ -20,7 +20,8 @@ class DealerController extends Controller
 
     public function show(Dealer $dealer)
     {
-        $dealer->load(['carListings' => fn ($q) => $q->where('status', 'available'), 'reviews.author']);
+        $dealer->load(['carListings.primaryImage', 'reviews.author']);
+        $dealer->load(['carListings' => fn ($q) => $q->where('status', 'available')]);
 
         return view('dealers.show', compact('dealer'));
     }
@@ -37,9 +38,19 @@ class DealerController extends Controller
             'license_number' => ['nullable', 'string', 'max:100'],
             'location' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'logo' => ['nullable', 'image', 'max:4096'],
+            'cover_photo' => ['nullable', 'image', 'max:6144'],
         ]);
 
-        $dealer = Auth::user()->dealer()->create($data);
+        $paths = [];
+        if ($request->hasFile('logo')) {
+            $paths['logo_path'] = $request->file('logo')->store('dealers/logos', 'public');
+        }
+        if ($request->hasFile('cover_photo')) {
+            $paths['cover_photo_path'] = $request->file('cover_photo')->store('dealers/covers', 'public');
+        }
+
+        $dealer = Auth::user()->dealer()->create(collect($data)->except(['logo', 'cover_photo'])->all() + $paths);
         Auth::user()->update(['role' => 'dealer']);
 
         return redirect()->route('dealers.show', $dealer)

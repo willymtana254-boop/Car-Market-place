@@ -13,6 +13,7 @@ class CarListing extends Model
         'user_id', 'dealer_id', 'title', 'make', 'model', 'year', 'condition',
         'price', 'currency', 'vin', 'mileage', 'transmission', 'fuel_type',
         'body_type', 'color', 'location', 'description', 'status', 'is_featured',
+        'is_verified', 'inspected_at', 'inspection_notes', 'inspection_score',
     ];
 
     protected function casts(): array
@@ -20,6 +21,8 @@ class CarListing extends Model
         return [
             'price' => 'decimal:2',
             'is_featured' => 'boolean',
+            'is_verified' => 'boolean',
+            'inspected_at' => 'datetime',
         ];
     }
 
@@ -35,7 +38,7 @@ class CarListing extends Model
 
     public function images()
     {
-        return $this->hasMany(CarImage::class);
+        return $this->hasMany(CarImage::class)->orderByDesc('is_primary');
     }
 
     public function ownershipRecords()
@@ -86,5 +89,10 @@ class CarListing extends Model
         }
 
         return $query;
+    }
+
+    public function scopeVerifiedOnly($query, bool $verifiedOnly)
+    {
+        return $verifiedOnly ? $query->where('is_verified', true) : $query;
     }
 }

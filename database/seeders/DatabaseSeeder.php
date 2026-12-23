@@ -46,7 +46,7 @@ class DatabaseSeeder extends Seeder
             'verified_at' => now(),
         ]);
 
-        $buyer = User::factory()->create([
+        User::factory()->create([
             'name' => 'Test Buyer',
             'email' => 'buyer@example.com',
             'role' => 'buyer',
@@ -56,6 +56,16 @@ class DatabaseSeeder extends Seeder
             ->count(10)
             ->for($dealerUser, 'seller')
             ->create(['dealer_id' => $dealer->id]);
+
+        // Mark roughly half as "Cars360-style" verified & inspected
+        $listings->take(5)->each(function (CarListing $listing) {
+            $listing->update([
+                'is_verified' => true,
+                'inspected_at' => now()->subDays(rand(1, 30)),
+                'inspection_score' => rand(80, 98),
+                'inspection_notes' => 'Passed multi-point inspection: engine, brakes, suspension, electricals.',
+            ]);
+        });
 
         foreach ($listings as $listing) {
             OwnershipRecord::create([

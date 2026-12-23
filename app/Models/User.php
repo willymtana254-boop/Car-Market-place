@@ -66,4 +66,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Inquiry::class, 'buyer_id');
     }
+
+    public function importRequests()
+    {
+        return $this->hasMany(ImportRequest::class);
+    }
 }

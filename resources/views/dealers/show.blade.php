@@ -3,7 +3,20 @@
 @section('title', $dealer->business_name)
 
 @section('content')
-    <h1 class="text-2xl font-bold mb-1">{{ $dealer->business_name }}</h1>
+    <div class="h-48 bg-gray-200 rounded flex items-center justify-center text-gray-400 mb-4 overflow-hidden">
+        @if ($dealer->cover_photo_path)
+            <img src="{{ asset('storage/'.$dealer->cover_photo_path) }}" class="h-full w-full object-cover" alt="{{ $dealer->business_name }}">
+        @else
+            <span class="text-sm">Cover photo coming soon</span>
+        @endif
+    </div>
+
+    <div class="flex items-center gap-3 mb-1">
+        @if ($dealer->logo_path)
+            <img src="{{ asset('storage/'.$dealer->logo_path) }}" class="h-12 w-12 rounded-full object-cover border" alt="logo">
+        @endif
+        <h1 class="text-2xl font-bold">{{ $dealer->business_name }}</h1>
+    </div>
     <p class="text-gray-500 mb-1">{{ $dealer->location }}</p>
     <p class="mb-4">
         @if ($dealer->is_verified)

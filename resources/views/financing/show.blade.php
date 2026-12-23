@@ -7,6 +7,7 @@
 
     <div class="bg-white border rounded p-6 max-w-xl">
         <p><strong>Vehicle:</strong> {{ $application->listing->title }}</p>
+        <p><strong>Financing type:</strong> {{ ucfirst($application->financing_type) }}</p>
         <p><strong>Requested amount:</strong> {{ number_format($application->requested_amount, 2) }}</p>
         <p><strong>Down payment:</strong> {{ number_format($application->down_payment, 2) }}</p>
         <p><strong>Loan term:</strong> {{ $application->loan_term_months }} months</p>

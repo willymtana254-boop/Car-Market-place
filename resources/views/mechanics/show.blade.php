@@ -3,8 +3,19 @@
 @section('title', $mechanic->business_name ?? 'Mechanic Profile')
 
 @section('content')
-    <h1 class="text-2xl font-bold mb-1">{{ $mechanic->business_name ?? 'Independent Mechanic' }}</h1>
-    <p class="text-gray-500 mb-1">{{ $mechanic->location }} &middot; {{ $mechanic->years_experience }} yrs experience</p>
+    <div class="flex items-center gap-4 mb-1">
+        <div class="h-20 w-20 rounded-full bg-gray-200 flex items-center justify-center text-gray-400 text-xs overflow-hidden">
+            @if ($mechanic->photo_path)
+                <img src="{{ asset('storage/'.$mechanic->photo_path) }}" class="h-full w-full object-cover" alt="{{ $mechanic->business_name }}">
+            @else
+                Photo
+            @endif
+        </div>
+        <div>
+            <h1 class="text-2xl font-bold">{{ $mechanic->business_name ?? 'Independent Mechanic' }}</h1>
+            <p class="text-gray-500">{{ $mechanic->location }} &middot; {{ $mechanic->years_experience }} yrs experience</p>
+        </div>
+    </div>
     <p class="mb-4">
         @if ($mechanic->is_verified)
             <span class="text-green-600 text-sm">&check; Verified Mechanic</span>

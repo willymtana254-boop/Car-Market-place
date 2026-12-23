@@ -24,6 +24,7 @@ class FinancingApplicationController extends Controller
     public function store(Request $request, CarListing $listing)
     {
         $data = $request->validate([
+            'financing_type' => ['required', 'in:purchase,logbook,import'],
             'requested_amount' => ['required', 'numeric', 'min:0'],
             'down_payment' => ['required', 'numeric', 'min:0'],
             'loan_term_months' => ['required', 'integer', 'min:6', 'max:96'],
